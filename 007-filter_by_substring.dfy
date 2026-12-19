@@ -1,44 +1,24 @@
-//TODO: Better conditions
-method checkSubstring(s: string, sub: string) returns (result: bool)
+ghost function BoundMaxLen(ss: seq<string>): nat
+  decreases |ss|
 {
-    // impl-start
-    result := false;
-    if (|sub| == 0)
-    {
-        result := true;
-    }
-    else if (|s| >= |sub|)
-    {
-        for i := 0 to (|s| - |sub| + 1)
-        {
-            if (s[i..i + |sub|] == sub)
-            {
-                result := true;
-            }
-        }
-    }
-    // impl-end
+  if |ss| == 0 then 0 else
+    var rest := BoundMaxLen(ss[1..]);
+    if |ss[0]| >= rest then |ss[0]| else rest
 }
 
-method filter_by_substring(strings: seq<string>, substring: string) returns (res : seq<string>)
+ghost function BoundSumLengths(ss: seq<string>): nat
+  decreases |ss|
+{
+  if |ss| == 0 then 0 else |ss[0]| + BoundSumLengths(ss[1..])
+}
+
+//TODO: Better conditions
+method filter_by_substring(strings: seq<string>, substring: string) returns (res : seq<string>, ghost steps: nat, ghost maxSpaces: nat)
     // post-conditions-start
     ensures |res| <= |strings|
     ensures (forall s :: s in res ==> s in strings)
-    // post-conditions-end
+      ensures steps <= |strings| * |strings| + |substring| * BoundSumLengths(strings)
+  ensures maxSpaces <= |strings| + BoundMaxLen(strings)
+  // post-conditions-end
 {
-    // impl-start
-    res := [];
-    for i := 0 to |strings|
-        // invariants-start
-        invariant |res| <= i
-        invariant (forall s :: s in res ==> s in strings)
-        // invariants-end
-    {
-        var check : bool := checkSubstring(strings[i], substring);
-        if (check)
-        {
-            res := res + [strings[i]];
-        }
-    }
-    // impl-end
 }

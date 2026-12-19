@@ -1,21 +1,15 @@
-method starts_one_ends(n: nat) returns (count: nat)
+method starts_one_ends(n: nat) returns (count: nat, ghost steps: nat, ghost maxSpaces: nat)
     // pre-conditions-start
     requires n > 0
     // pre-conditions-end
     // post-conditions-start
     ensures n == 1 ==> count == 1
     ensures n > 1 ==> count == 18 * Pow(10, n - 2)
-    // post-conditions-end
+      ensures steps <= 1
+  ensures maxSpaces <= 1
+  // post-conditions-end
 {
-    // impl-start
-    if n == 1 {
-        count := 1;
-    } else {
-        count := 18 * Pow(10, n - 2);
-    }
-    // impl-end
 }
-
 function Pow(base: nat, exponent: nat): nat
     ensures exponent == 0 ==> Pow(base, exponent) == 1
     ensures exponent > 0 ==> Pow(base, exponent) == base * Pow(base, exponent-1)

@@ -1,4 +1,4 @@
-method encode(s: string) returns (t: string)
+method encode(s: string) returns (t: string, ghost steps: nat, ghost maxSpaces: nat)
   // pre-conditions-start
   requires forall i :: 0 <= i < |s| ==> 'a' <= s[i] <= 'z' || 'A' <= s[i] <= 'Z' || s[i] == ' '
   // pre-conditions-end
@@ -6,29 +6,11 @@ method encode(s: string) returns (t: string)
   ensures |s| == |t|
   ensures forall i :: 0 <= i < |s| && is_vowel(s[i]) ==> t[i] == rot2(swap_case(s[i]))
   ensures forall i :: 0 <= i < |s| && !is_vowel(s[i]) ==> t[i] == swap_case(s[i])
+    ensures steps <= |s|
+  ensures maxSpaces <= |s|
   // post-conditions-end
 {
-  // impl-start
-  t := "";
-  var i := 0;
-  while i < |s|
-    // invariants-start
-    invariant 0 <= i <= |s|
-    invariant |t| == i
-    invariant forall j :: 0 <= j < i && is_vowel(s[j]) ==> t[j] == rot2(swap_case(s[j]))
-    invariant forall j :: 0 <= j < i && !is_vowel(s[j]) ==> t[j] == swap_case(s[j])
-    // invariants-end
-  {
-    if is_vowel(s[i]) {
-      t := t + [rot2(swap_case(s[i]))];
-    } else {
-      t := t + [swap_case(s[i])];
-    }
-    i := i + 1;
-  }
-  // impl-end
 }
-
 function swap_case(c: char): char
   // pre-conditions-start
   requires 'a' <= c <= 'z' || 'A' <= c <= 'Z' || c == ' '

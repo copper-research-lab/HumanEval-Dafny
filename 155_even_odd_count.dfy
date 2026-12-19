@@ -1,31 +1,23 @@
-method even_odd_count(n: int) returns (even: nat, odd: nat)
+ghost function BoundAbs(x: int): nat {
+  if x < 0 then (-x) as nat else x as nat
+}
+
+ghost function BoundDigits(n: nat): nat
+  decreases n
+{
+  if n < 10 then 1 else 1 + BoundDigits(n / 10)
+}
+
+method even_odd_count(n: int) returns (even: nat, odd: nat, ghost steps: nat, ghost maxSpaces: nat)
   // post-conditions-start
   ensures n == 0 ==> even == 1
   ensures n != 0 ==> even == even_count(abs(n))
   ensures odd == odd_count(abs(n))
+    ensures steps <= BoundDigits(BoundAbs(n))
+  ensures maxSpaces <= 1
   // post-conditions-end
 {
-  // impl-start
-  if n == 0 {
-    return 1, 0;
-  }
-  var num := abs(n);
-
-  even := 0;
-  odd := 0;
-  while num > 0
-    // invariants-start
-    invariant even + even_count(num) == even_count(abs(n))
-    invariant odd + odd_count(num) == odd_count(abs(n))
-    // invariants-end
-  {
-    even := even + (1 - num % 2);
-    odd := odd + num % 2;
-    num := num / 10;
-  }
-  // impl-end
 }
-
 function odd_count(n: nat): nat {
   if n == 0 then 0
   else odd_count(n / 10) + n % 2

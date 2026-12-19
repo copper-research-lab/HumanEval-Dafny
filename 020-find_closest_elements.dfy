@@ -11,7 +11,7 @@ function des(s: seq<real>, a: int, b: int) : bool {
     0 <= a < |s| && 0 <= b < |s| && a != b
 }
 // pure-end
-method find_closest_elements(s: seq<real>) returns (l : real, h : real)
+method find_closest_elements(s: seq<real>) returns (l : real, h : real, ghost steps: nat, ghost maxSpaces: nat)
     // pre-conditions-start
     requires |s| >= 2
     // pre-conditions-end
@@ -19,37 +19,8 @@ method find_closest_elements(s: seq<real>) returns (l : real, h : real)
     ensures exists a, b : int :: des(s, a, b) && l == s[a] && h == s[b]
     ensures forall a, b : int :: des(s, a, b) ==> dist(l, h) <= dist(s[a], s[b])
     ensures l <= h
-    // post-conditions-end
+      ensures steps <= |s| * |s|
+  ensures maxSpaces <= 1
+  // post-conditions-end
 {
-    // impl-start
-    l := s[0];
-    h := s[1];
-    var d : real := dist(l, h);
-    for i := 0 to |s|
-        // invariants-start
-        invariant d == dist(l, h)
-        invariant exists a, b :: des(s, a, b) && l == s[a] && h == s[b]
-        invariant forall a, b :: a < i && des(s, a, b) ==> d <= dist(s[a], s[b])
-        // invariants-end
-    {
-        for j := i + 1 to |s|
-            // invariants-start
-            invariant d == dist(l, h)
-            invariant exists a, b :: des(s, a, b) && l == s[a] && h == s[b]
-            invariant forall a, b :: (a < i || (a == i && b < j)) && des(s, a, b) ==> d <= dist(s[a], s[b])
-            // invariants-end
-        {
-            if dist(s[i], s[j]) <= d {
-                l := s[i];
-                h := s[j];
-                d := dist(l, h);
-            }
-        }
-    }
-    if (l <= h) {
-        return l, h;
-    } else {
-        return h, l;
-    }
-    // impl-end
 }

@@ -1,3 +1,11 @@
+ghost function BoundMaxLen(ss: seq<string>): nat
+  decreases |ss|
+{
+  if |ss| == 0 then 0 else
+    var rest := BoundMaxLen(ss[1..]);
+    if |ss[0]| >= rest then |ss[0]| else rest
+}
+
 class Extension {
     var name: string
     var strength: int
@@ -28,7 +36,7 @@ class Extension {
     }
 }
 // pure-end
-method Strongest_Extension(className: string, extensions: seq<string>) returns (result: string)
+method Strongest_Extension(className: string, extensions: seq<string>) returns (result: string, ghost steps: nat, ghost maxSpaces: nat)
     // pre-conditions-start
     requires |extensions| > 0
     // pre-conditions-end
@@ -40,28 +48,8 @@ method Strongest_Extension(className: string, extensions: seq<string>) returns (
                extName in extensions
     ensures var extName := result[|className| + 1..];
                forall i :: 0 <= i < |extensions| ==> Extension.CalculateStrength(extName) >= Extension.CalculateStrength(extensions[i])
-    // post-conditions-end
+      ensures steps <= |extensions| * BoundMaxLen(extensions) + |className|
+  ensures maxSpaces <= |extensions| + |className| + BoundMaxLen(extensions)
+  // post-conditions-end
 {
-    // impl-start
-    var strongestExt := new Extension(extensions[0]);
-    ghost var strongestIndex := 0;
-
-    for i := 1 to |extensions|
-        // invariants-start
-        invariant 0 <= strongestIndex < |extensions|
-        invariant strongestExt.name == extensions[strongestIndex]
-        invariant strongestExt.strength == Extension.CalculateStrength(extensions[strongestIndex])
-        invariant forall j :: 0 <= j < i ==> strongestExt.strength >= Extension.CalculateStrength(extensions[j])
-        invariant forall j :: 0 <= j < i ==> Extension.CalculateStrength(extensions[strongestIndex]) >= Extension.CalculateStrength(extensions[j])
-        // invariants-end
-    {
-        var currentExt := new Extension(extensions[i]);
-        if currentExt.strength > strongestExt.strength {
-            strongestExt := currentExt;
-            strongestIndex := i;
-        }
-    }
-
-    result := className + "." + strongestExt.name;
-    // impl-end
 }

@@ -21,14 +21,13 @@ function flip_char(c: char) : (C: char)
         if upper(c) then c + 'a' - 'A' else c
     }
 // pure-end
-method flip_case(s: string) returns (S: string)
+method flip_case(s: string) returns (S: string, ghost steps: nat, ghost maxSpaces: nat)
     // post-conditions-start
     ensures |S| == |s|
     ensures forall i :: 0 <= i < |s| ==> (lower(s[i]) <==> upper(S[i]))
     ensures forall i :: 0 <= i < |s| ==> (upper(s[i]) <==> lower(S[i]))
-    // post-conditions-end
+      ensures steps <= |s|
+  ensures maxSpaces <= |s|
+  // post-conditions-end
     {
-        // impl-start
-        return seq(|s|, i requires 0 <= i < |s| => flip_char(s[i]));
-        // impl-end
-    }
+}

@@ -9,25 +9,12 @@ function RotateString(s: string, n: nat): string
   s[n..] + s[..n]
 }
 // pure-end
-method cycpattern_check(word: string, pattern: string) returns (result: bool)
+method cycpattern_check(word: string, pattern: string) returns (result: bool, ghost steps: nat, ghost maxSpaces: nat)
   // post-conditions-start
   ensures result ==> exists i :: 0 <= i <= |pattern| && IsSubstring(word, RotateString(pattern, i))
   ensures !result ==> forall i :: 0 <= i <= |pattern| ==> !IsSubstring(word, RotateString(pattern, i))
+    ensures steps <= |word| * |pattern| * |pattern|
+  ensures maxSpaces <= |pattern|
   // post-conditions-end
 {
-  // impl-start
-  var i := 0;
-  while i <= |pattern|
-    // invariants-start
-    invariant 0 <= i <= |pattern| + 1
-    invariant forall j :: 0 <= j < i ==> !IsSubstring(word, RotateString(pattern, j))
-    // invariants-end
-  {
-    if IsSubstring(word, RotateString(pattern, i)) {
-      return true;
-    }
-    i := i + 1;
-  }
-  return false;
-  // impl-end
 }

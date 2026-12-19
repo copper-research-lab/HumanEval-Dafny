@@ -10,28 +10,11 @@ function Happy(s: string) : bool
     forall i :: 0 < i < |s| - 1 ==> ThreeDistinct(s, i)
 }
 // pure-end
-method is_happy(s: string) returns (happy : bool)
+method is_happy(s: string) returns (happy : bool, ghost steps: nat, ghost maxSpaces: nat)
     // post-conditions-start
     ensures happy <==> Happy(s)
-    // post-conditions-end
+      ensures steps <= |s|
+  ensures maxSpaces <= 1
+  // post-conditions-end
     {
-        // impl-start
-        if |s| < 3 {
-            return false;
-        }
-
-        var i := 1;
-        while(i < |s| - 1)
-            // invariants-start
-            invariant 0 < i <= |s| - 1
-            invariant forall j :: 0 < j < i ==> ThreeDistinct(s, j)
-            // invariants-end
-        {
-            if !ThreeDistinct(s, i) {
-                return false;
-            }
-            i := i + 1;
-        }
-        return true;
-        // impl-end
-    }
+}

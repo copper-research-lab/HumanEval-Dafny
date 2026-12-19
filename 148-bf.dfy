@@ -76,15 +76,14 @@ function GetPlanetsBetweenIndices(start: int, end: int): seq<string>
   // impl-end
 }
 // pure-end
-method bf(start: int, end: int) returns (planets: seq<string>)
+method bf(start: int, end: int) returns (planets: seq<string>, ghost steps: nat, ghost maxSpaces: nat)
     // pre-conditions-start
     requires 0 <= start <= 7 && 0 <= end <= 7
     // pre-conditions-end
     // post-conditions-start
     ensures |planets| <= (if start <= end then end - start + 1 else 0)
-    // post-conditions-end
+      ensures steps <= 8
+  ensures maxSpaces <= 8
+  // post-conditions-end
 {
-    // impl-start
-    return GetPlanetsBetweenIndices(start, end);
-    // impl-end
 }

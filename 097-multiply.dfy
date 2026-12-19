@@ -9,16 +9,15 @@ function last_digit(n: int): int
   // impl-end
 }
 // pure-end
-method multiply(a: int, b: int) returns (c: int)
+method multiply(a: int, b: int) returns (c: int, ghost steps: nat, ghost maxSpaces: nat)
   // pre-conditions-start
   requires a >= 0
   requires b >= 0
   // pre-conditions-end
   // post-conditions-start
   ensures c == last_digit(a) * last_digit(b)
+    ensures steps <= 1
+  ensures maxSpaces <= 1
   // post-conditions-end
 {
-  // impl-start
-  c := last_digit(a) * last_digit(b);
-  // impl-end
 }

@@ -25,52 +25,15 @@ function decode_char(c: char): char
   // impl-end
 }
 // pure-end
-method encode_shift(s: string) returns (t: string)
+method encode_shift(s: string) returns (t: string, ghost steps: nat, ghost maxSpaces: nat)
   // pre-conditions-start
   requires forall i :: 0 <= i < |s| ==> 'a' <= s[i] <= 'z'
   // pre-conditions-end
   // post-conditions-start
   ensures |s| == |t|
   ensures forall i :: 0 <= i < |s| ==> t[i] == encode_char(s[i])
+    ensures steps <= |s|
+  ensures maxSpaces <= |s|
   // post-conditions-end
 {
-  // impl-start
-  t := "";
-  var i := 0;
-  while i < |s|
-    // invariants-start
-    invariant 0 <= i <= |s|
-    invariant |t| == i
-    invariant forall j :: 0 <= j < i ==> t[j] == encode_char(s[j])
-    // invariants-end
-  {
-    t := t + [encode_char(s[i])];
-    i := i + 1;
-  }
-  // impl-end
-}
-
-method decode_shift(s: string) returns (t: string)
-  // pre-conditions-start
-  requires forall i :: 0 <= i < |s| ==> 'a' <= s[i] <= 'z'
-  // pre-conditions-end
-  // post-conditions-start
-  ensures |s| == |t|
-  ensures forall i :: 0 <= i < |s| ==> t[i] == decode_char(s[i])
-  // post-conditions-end
-{
-  // impl-start
-  t := "";
-  var i := 0;
-  while i < |s|
-    // invariants-start
-    invariant 0 <= i <= |s|
-    invariant |t| == i
-    invariant forall j :: 0 <= j < i ==> t[j] == decode_char(s[j])
-    // invariants-end
-  {
-    t := t + [decode_char(s[i])];
-    i := i + 1;
-  }
-  // impl-end
 }

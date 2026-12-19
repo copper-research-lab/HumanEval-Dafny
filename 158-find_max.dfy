@@ -1,26 +1,20 @@
-method find_max(strings : seq<string>) returns (s : string)
+ghost function BoundMaxLen(ss: seq<string>): nat
+  decreases |ss|
+{
+  if |ss| == 0 then 0 else
+    var rest := BoundMaxLen(ss[1..]);
+    if |ss[0]| >= rest then |ss[0]| else rest
+}
+
+method find_max(strings : seq<string>) returns (s : string, ghost steps: nat, ghost maxSpaces: nat)
    // pre-conditions-start
     requires |strings| > 0
     // pre-conditions-end
     // post-conditions-start
     ensures s in strings
     ensures forall i : int :: 0 <= i < |strings| ==> |set c | c in s| >= |set c | c in strings[i]|
-    // post-conditions-end
+      ensures steps <= |strings| * BoundMaxLen(strings)
+  ensures maxSpaces <= BoundMaxLen(strings)
+  // post-conditions-end
 {
-    // impl-start
-    s := strings[0];
-    var i := 1;
-    while i < |strings|
-        // invariants-start
-        invariant 0 <= i <= |strings|
-        invariant s in strings[..i]
-        invariant forall j : int :: 0 <= j < i ==> |set c | c in s| >= |set c | c in strings[j]|
-        // invariants-end
-    {
-        if (|set c | c in s| < |set c | c in strings[i]|) {
-            s := strings[i];
-        }
-        i := i + 1;
-    }
-    // impl-end
 }
